@@ -71,13 +71,13 @@ Then, make sure the following dependencies are installed:
 * A C++17 compiler with `std::filesystem` in the standard library: **GCC ≥ 9**,
   **Clang ≥ 9**, or **MSVC 2019+**. (Older compilers such as GCC 7/8, where
   `std::filesystem` is only in `<experimental/filesystem>`, are not supported.)
-* `libncursesw` (note the 'w') (Unix only).
+* `libncursesw` (note the 'w') (Unix only). On Debian and Ubuntu it is provided by `libncurses-dev`.
 
 Additionally, you may also want to install these optional dependencies:
 
 * `libmagic` for better recognition of file types (Unix only).
 * `libgpm` for mouse support on the linux console (Linux only).
-* `xsel`, `xclip` and/or `wl-clipboard` for system clipboard integration (Unix only, except macOS).
+* `wl-clipboard` (Wayland) and/or `xsel` or `xclip` (X11) for system clipboard integration (Unix only, except macOS).
 
 turboIDE can be built with the following commands:
 
@@ -89,17 +89,19 @@ cmake --build .
 The above will generate the `turboIDE` binary.
 
 <details>
-<summary><b>Detailed build instructions for Ubuntu 20.04</b></summary>
+<summary><b>Detailed build instructions for Ubuntu 24.04 and 26.04</b></summary>
 
 ```sh
-sudo apt update && sudo apt upgrade
-sudo apt install build-essential cmake gettext-base git libgpm-dev libmagic-dev libncursesw5-dev xsel
+sudo apt update
+sudo apt install build-essential cmake git libgpm-dev libmagic-dev libncurses-dev wl-clipboard xsel
 git clone --recursive https://github.com/aestubbs/turboIDE.git
 cd turboIDE
 cmake . -DCMAKE_BUILD_TYPE=Release
 cmake --build . -- -j$(nproc) # Build turboIDE.
 sudo cp turboIDE /usr/local/bin/ # Install (optional).
 ```
+
+`wl-clipboard` is used in Wayland sessions and `xsel` in X11 sessions.
 </details>
 
 ## Usage

@@ -293,6 +293,12 @@ foreach(t scintilla lexilla)
     target_compile_definitions(${t} PRIVATE CURSES)
 endforeach()
 
+# Scintilla 5.5.2's headers use intptr_t without including <cstdint>, which
+# GCC 15's standard library no longer pulls in transitively.
+if (NOT ("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC"))
+    target_compile_options(scintilla PRIVATE -include cstdint)
+endif()
+
 target_include_directories(scintilla PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/deps/scintilla/include"
     "${CMAKE_CURRENT_LIST_DIR}/deps/scintilla/src"
